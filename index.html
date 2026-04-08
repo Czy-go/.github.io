@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>李思源 · 个人介绍</title>
+    <!-- Font Awesome 6 (免费图标库) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, sans-serif;
+            background: #ffffff;
+            color: #111827;
+            line-height: 1.5;
+        }
+
+        /* 平滑滚动 */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* 容器 */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* 导航栏 */
+        .navbar {
+            position: sticky;
+            top: 0;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(12px);
+            z-index: 100;
+            border-bottom: 1px solid #e5e7eb;
+            padding: 16px 0;
+        }
+
+        .nav-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 700;
+            letter-spacing: -0.3px;
+            background: linear-gradient(135deg, #2563eb, #7c3aed);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 28px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 500;
+            color: #1f2937;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: #2563eb;
+        }
+
+        /* 按钮通用 */
+        .btn {
+            display: inline-block;
+            padding: 10px 28px;
+            border-radius: 40px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+
+        .btn-primary {
+            background: #2563eb;
+            color: white;
+            box-shadow: 0 2px 8px rgba(37, 99, 235, 0.2);
+        }
+
+        .btn-primary:hover {
+            background: #1d4ed8;
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            border: 1.5px solid #d1d5db;
+            color: #1f2937;
+            background: transparent;
+        }
+
+        .btn-outline:hover {
+            border-color: #2563eb;
+            background: #eff6ff;
+        }
+
+        /* Hero 区域 */
+        .hero {
+            padding: 80px 0 64px;
+            background: #f9fafb;
+        }
+
+        .hero-grid {
+            display: flex;
+            align-items: center;
+            gap: 56px;
+            flex-wrap: wrap;
+        }
+
+        .hero-left {
+            flex: 1;
+        }
+
+        .hero-left .greeting {
+            font-size: 1rem;
+            font-weight: 500;
+            color: #2563eb;
+            margin-bottom: 16px;
+            letter-spacing: 1px;
+        }
+
+        .hero-left h1 {
+            font-size: 3.2rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            color: #0f172a;
+        }
+
+        .hero-left .desc {
+            font-size: 1.1rem;
+            color: #4b5563;
+            margin-bottom: 32px;
+            max-width: 90%;
+        }
+
+        .hero-right {
+            flex-shrink: 0;
+            background: linear-gradient(145deg, #eef2ff, #ffffff);
+            border-radius: 50%;
+            padding: 20px;
+            box-shadow: 0 25px 35px -12px rgba(0, 0, 0, 0.1);
+        }
+
+        .avatar-circle {
+            width: 180px;
+            height: 180px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+            color: #2563eb;
+            box-shadow: inset 0 0 0 3px white, 0 0 0 4px #cbd5e1;
+        }
+
+        @media (max-width: 760px) {
+            .hero-grid {
+                flex-direction: column-reverse;
+                text-align: center;
+            }
+            .hero-left .desc {
+                max-width: 100%;
+            }
+            .hero-left h1 {
+                font-size: 2.4rem;
+            }
+            .avatar-circle {
+                width: 140px;
+                height: 140px;
+                font-size: 3.5rem;
+            }
+        }
+
+        /* 通用区块 */
+        section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 48px;
+            letter-spacing: -0.3px;
+        }
+
+        .section-title span {
+            background: linear-gradient(135deg, #2563eb, #7c3aed);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        /* 关于卡片 */
+        .about-card {
+            background: #f9fafb;
+            border-radius: 2rem;
+            padding: 2rem 2.5rem;
+            border: 1px solid #e5e7eb;
+        }
+
+        .about-text p {
+            margin-bottom: 1.2rem;
+            font-size: 1.05rem;
+            color: #1f2937;
+        }
+
+        .info-bubbles {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-top: 28px;
+        }
+
+        .info-bubbles span {
+            background: white;
+            border-radius: 60px;
+            padding: 8px 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            border: 1px solid #e2e8f0;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .info-bubbles i {
+            color: #2563eb;
+        }
+
+        /* 技能 */
+        .skills-wrap {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .skill-badge {
+            background: #f3f4f6;
+            padding: 8px 22px;
+            border-radius: 40px;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: all 0.2s;
+            border: 1px solid #e5e7eb;
+        }
+
+        .skill-badge:hover {
+            background: #e0e7ff;
+            border-color: #a5b4fc;
+            transform: translateY(-2px);
+        }
+
+        /* 项目卡片 */
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+            gap: 2rem;
+        }
+
+        .project-item {
+            background: #ffffff;
+            border-radius: 1.5rem;
+            padding: 1.5rem;
+            border: 1px solid #eef2ff;
+            transition: all 0.25s;
+            box-shadow: 0 4px 6px -2px rgba(0,0,0,0.02);
+        }
+
+        .project-item:hover {
+            transform: translateY(-6px);
+            border-color: #cbd5e1;
+            box-shadow: 0 20px 25px -12px rgba(0,0,0,0.1);
+        }
+
+        .project-icon {
+            font-size: 2rem;
+            color: #2563eb;
+            margin-bottom: 1rem;
+        }
+
+        .project-item h3 {
+            font-size: 1.4rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .project-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 1rem 0;
+        }
+
+        .project-tech span {
+            background: #f1f5f9;
+            padding: 4px 12px;
+            border-radius: 30px;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+
+        /* 联系区 */
+        .contact-area {
+            background: linear-gradient(145deg, #f9fafb, #ffffff);
+            border-radius: 2rem;
+            padding: 3rem 2rem;
+            text-align: center;
+            border: 1px solid #eef2ff;
+        }
+
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 28px;
+            margin: 28px 0;
+        }
+
+        .social-icons a {
+            background: #f1f5f9;
+            width: 52px;
+            height: 52px;
+            border-radius: 60px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: #1f2937;
+            transition: 0.2s;
+            text-decoration: none;
+        }
+
+        .social-icons a:hover {
+            background: #2563eb;
+            color: white;
+            transform: translateY(-4px);
+        }
+
+        .email-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: #1f2937;
+            color: white;
+            padding: 12px 28px;
+            border-radius: 60px;
+            text-decoration: none;
+            font-weight: 500;
+            margin-top: 10px;
+        }
+
+        .email-link i {
+            font-size: 1.2rem;
+        }
+
+        footer {
+            text-align: center;
+            padding: 32px 0;
+            border-top: 1px solid #e9eef3;
+            color: #6c757d;
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="container nav-flex">
+        <div class="logo">🌿 Siyuan Li</div>
+        <ul class="nav-links">
+            <li><a href="#home">首页</a></li>
+            <li><a href="#about">关于</a></li>
+            <li><a href="#skills">技能</a></li>
+            <li><a href="#projects">项目</a></li>
+            <li><a href="#contact">联系</a></li>
+        </ul>
+    </div>
+</nav>
+
+<main>
+    <!-- Hero -->
+    <section id="home" class="hero">
+        <div class="container hero-grid">
+            <div class="hero-left">
+                <div class="greeting"><i class="fas fa-hand-peace"></i> 嗨，我是</div>
+                <h1>李思源<br>全栈开发 & 创作者</h1>
+                <p class="desc">用代码构建优雅产品，用设计温暖用户体验。4年全栈经验，热爱开源与技术分享。</p>
+                <div>
+                    <a href="#contact" class="btn btn-primary"><i class="fas fa-comment"></i> 联系我</a>
+                    <a href="#" class="btn btn-outline" style="margin-left: 12px;"><i class="fas fa-file-alt"></i> 简历</a>
+                </div>
+            </div>
+            <div class="hero-right">
+                <div class="avatar-circle">
+                    <i class="fas fa-laptop-code"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 关于 -->
+    <section id="about">
+        <div class="container">
+            <h2 class="section-title"><span>关于</span> 我</h2>
+            <div class="about-card">
+                <div class="about-text">
+                    <p>📍 现居上海 · 全栈工程师，毕业于复旦大学软件工程专业。喜欢探索前沿技术，并将它们落地到实际项目中。</p>
+                    <p>🎯 相信「简洁胜于复杂」，追求高质量代码和流畅的用户体验。工作之外，我热衷撰写技术博客、参与黑客马拉松，以及维护开源项目。</p>
+                </div>
+                <div class="info-bubbles">
+                    <span><i class="fas fa-map-marker-alt"></i> 上海</span>
+                    <span><i class="fas fa-code"></i> 全栈开发</span>
+                    <span><i class="fas fa-heart"></i> 羽毛球/摄影</span>
+                    <span><i class="fas fa-coffee"></i> 开源贡献者</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 技能 -->
+    <section id="skills" style="background: #fefefe;">
+        <div class="container">
+            <h2 class="section-title"><span>技术</span> 栈</h2>
+            <div class="skills-wrap">
+                <span class="skill-badge">JavaScript/TypeScript</span>
+                <span class="skill-badge">React & Next.js</span>
+                <span class="skill-badge">Vue3 / Pinia</span>
+                <span class="skill-badge">Node.js / NestJS</span>
+                <span class="skill-badge">Python / FastAPI</span>
+                <span class="skill-badge">Tailwind / SCSS</span>
+                <span class="skill-badge">Docker / Git</span>
+                <span class="skill-badge">MongoDB / PostgreSQL</span>
+                <span class="skill-badge">AWS (EC2, S3)</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- 项目 -->
+    <section id="projects" style="background: #f9fafb;">
+        <div class="container">
+            <h2 class="section-title"><span>精选</span> 项目</h2>
+            <div class="project-grid">
+                <div class="project-item">
+                    <div class="project-icon"><i class="fas fa-chart-simple"></i></div>
+                    <h3>智析 BI 平台</h3>
+                    <p>企业级数据可视化工具，支持拖拽式报表、实时大屏，日活1w+。前端React+ECharts，后端Node+ClickHouse。</p>
+                    <div class="project-tech"><span>React</span><span>ECharts</span><span>Node.js</span></div>
+                </div>
+                <div class="project-item">
+                    <div class="project-icon"><i class="fas fa-blog"></i></div>
+                    <h3>技术专栏博客</h3>
+                    <p>基于Vue3 + Vite + MDX构建的个人技术博客，月PV 3w+，涵盖前端工程化、AI应用等主题。</p>
+                    <div class="project-tech"><span>Vue3</span><span>Vite</span><span>Markdown</span></div>
+                </div>
+                <div class="project-item">
+                    <div class="project-icon"><i class="fas fa-robot"></i></div>
+                    <h3>AI 助手工具包</h3>
+                    <p>开源Python库，封装了常用大模型API调用和提示词模板，GitHub 600+ stars。</p>
+                    <div class="project-tech"><span>Python</span><span>OpenAI</span><span>FastAPI</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 联系 -->
+    <section id="contact">
+        <div class="container">
+            <h2 class="section-title"><span>联系</span> 我</h2>
+            <div class="contact-area">
+                <p style="margin-bottom: 12px;">📫 如果你有合作、技术交流或任何想法，欢迎联系！</p>
+                <div class="social-icons">
+                    <a href="#" target="_blank"><i class="fab fa-github"></i></a>
+                    <a href="#" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#" target="_blank"><i class="fab fa-twitter"></i></a>
+                    <a href="#" target="_blank"><i class="fab fa-zhihu"></i></a>
+                </div>
+                <a href="mailto:siyuan.li@example.com" class="email-link">
+                    <i class="fas fa-envelope"></i> siyuan.li@example.com
+                </a>
+                <div style="margin-top: 24px; font-size: 0.85rem; color: #4b5563;">
+                    <i class="fas fa-phone-alt"></i> +86 138 0001 1234
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="container">
+        <p>© 2025 李思源 | 用❤️构建 · 保持好奇</p>
+    </div>
+</footer>
+</body>
+</html>
